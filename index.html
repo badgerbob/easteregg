@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f97316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Egg Hunt" />
+  <title>Easter Egg Hunt</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">Easter 2026</p>
+        <h1>Egg Hunt Tracker</h1>
+        <p class="hero-text">Track every hunter, count their eggs, and crown the ultimate bunny.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="egg egg-one"></span>
+        <span class="egg egg-two"></span>
+        <span class="egg egg-three"></span>
+      </div>
+      <button id="installBtn" class="ghost hidden">Install</button>
+    </header>
+
+    <section class="summary-grid">
+      <div class="card stat">
+        <span>Total Eggs</span>
+        <strong id="totalEggs">0</strong>
+        <small>For selected hunter</small>
+      </div>
+      <div class="card stat">
+        <span>Bonus Points</span>
+        <strong id="bonusPoints">0</strong>
+        <small>Extra hunt points</small>
+      </div>
+      <div class="card stat">
+        <span>Penalty Count</span>
+        <strong id="penaltyCount">0</strong>
+        <small>Rule slips tracked</small>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="scores">Tracker</button>
+      <button class="tab" data-tab="leaderboard">Leaderboard</button>
+      <button class="tab" data-tab="rules">Point Guide</button>
+    </nav>
+
+    <main>
+      <section id="scores" class="tab-panel active">
+        <div class="card panel-card">
+          <div class="section-title">
+            <h2>Egg Hunters</h2>
+            <button id="resetBtn" class="ghost">Reset Scores</button>
+          </div>
+
+          <div id="playerChips" class="player-chips"></div>
+        </div>
+
+        <div id="scoreboardContainer" class="scoreboard"></div>
+      </section>
+
+      <section id="leaderboard" class="tab-panel">
+        <div class="card panel-card">
+          <div class="section-title">
+            <h2>Live Standings</h2>
+          </div>
+          <div id="leaderboardList" class="leaderboard-list"></div>
+        </div>
+
+        <div class="card panel-card">
+          <div class="section-title">
+            <h2>Totals Found</h2>
+          </div>
+          <div id="huntTotals" class="totals-grid"></div>
+        </div>
+      </section>
+
+      <section id="rules" class="tab-panel">
+        <div class="card">
+          <div class="section-title">
+            <h2>How Scoring Works</h2>
+          </div>
+          <div id="rulesList" class="rules-list"></div>
+          <div class="rule-note">
+            <strong>Tip:</strong>
+            Use bonus points for creative finds, silly dares, or surprise mini-games during the hunt.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
